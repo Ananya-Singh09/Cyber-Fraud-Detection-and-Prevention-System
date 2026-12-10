@@ -1,0 +1,24 @@
+# Render Blueprint: the app + its PostgreSQL database.
+# The database connection string and JWT secret are injected by Render - never stored in Git.
+databases:
+  - name: fraudshield-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: fraudshield
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fraudshield-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED_DEMO
+        value: "true"
