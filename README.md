@@ -5,7 +5,7 @@ rule-based risk engine and **approved, held for review, or blocked**. Suspicious
 land in an analyst's alert queue. When an analyst confirms fraud, the device is blocklisted
 automatically, so the same fraudster is stopped next time.
 
-**Live demo:** LIVE_URL
+**Live demo:** https://fraudshield-0j93.onrender.com
 (free hosting: the first load after a quiet period takes ~1 minute while the server wakes up)
 
 Demo accounts (all data is synthetic):
@@ -106,3 +106,11 @@ GitHub Actions runs them and builds the frontend on every push.
 - Tokens are kept in `localStorage` for simplicity; an httpOnly cookie is the stricter option.
 
 Built by Ananya Singh · Java 21 · Spring Boot · Spring Security · JWT · JPA/Hibernate · PostgreSQL · React · Docker · GitHub Actions
+
+## Deployment
+
+Deployed on Render from `render.yaml` (Blueprint): one Docker web service + a managed
+PostgreSQL database. Render injects `DATABASE_URL` and generates `JWT_SECRET`, so no secret
+is stored in Git. Pushing to `main` redeploys automatically. The free database plan expires
+after 30 days; to keep the demo running, upgrade it or point `DATABASE_URL` at another
+PostgreSQL host (e.g. Neon's free tier).
